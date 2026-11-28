@@ -1,0 +1,7 @@
+dist/
+index.v*.html
+.DS_Store
+__pycache__/
+bugreport*.zip
+*.btsnoop
+btsnoop_hci.log*

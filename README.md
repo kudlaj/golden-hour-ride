@@ -2,7 +2,7 @@
 
 A proof-of-concept indoor cycling ride that runs in the browser (Three.js, one `index.html`).
 
-Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-hour-ride.space.fast/?course=leckhampton
+Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-hour-ride.space.fast/?route=leckhampton
 
 ## What's in it
 
@@ -28,9 +28,34 @@ Then open http://localhost:8791/.
 
 ## Layout
 
-- `index.html` – the ride.
+- `index.html` – the ride: sky, weather, road surface, grass, physics, trainer, workouts. Everything that is the same on every route.
 - `coach-figure.js` – the coach on screen: how the figure looks and moves. The ride loads it, and tells it each frame the cadence, the effort and whether the coach is speaking.
-- `assets/` – textures and course data. `textures.js` is an embedded copy of the textures, used only when the page is opened straight from disk.
+- `assets/` – the photo textures every route shares. `textures.js` is an embedded copy of them, used only when the page is opened straight from disk.
+- `routes/` – the routes, one folder each, so adding or removing a route means adding or removing its folder and nothing else:
+
+  ```
+  routes/
+    valley/
+      route.js          the invented valley, and its Christmas theme
+    leckhampton/
+      route.js          the Leckhampton Hill loop
+      data.js, osm.js   its road, ground and map data, written by tools/build_leckhampton*.py
+    _template/
+      route.js          a commented example to copy for a new route
+  ```
+
+  `?route=<folder>` rides one (`?course=` still works); the Course button goes on to the next. Folders starting with `_` are not routes. As with the workouts, the page finds the routes from the folder listing, and `deploy.sh` writes a `routes/index.json` for the published site.
+  A `route.js` is a plain script (not a module, so the page still opens straight from disk) that adds itself to `window.RIDE_ROUTES` under its folder's name. Each of its functions is handed `ctx`: three.js, the scene, the noise and random helpers, and, as the world is built, the road and the ground. It can set:
+
+  - `name`, `short` (on the Course button and in the ride log), `loading` (the line on the loading screen), `start` (metres along the road where the ride begins) and `credit`.
+  - `load(ctx)`: optional; fetch the route's own files from `ctx.dir` with `ctx.addScript`.
+  - `road(ctx)`: the road as a closed loop of `[x, y, z]` points in metres (y up). It is smoothed into a curve.
+  - `terrain(ctx)`: `{ size, cells, height(x, z), blend, shadowBake }`: a square of ground `size` metres across in `cells` steps, its height at any point, how many metres out the ground eases down to meet the road (`blend: [near, far]`), and where to bake ridge shadows that the live shadows don't reach (0 to 1).
+  - `look`: how it looks. `sun` (`elev`, `az`), `sky` (`turbidity`, `rayleigh`), `hemi` (sky and ground light colours), `snow` (snow on the ground and the verges), `grass` (verge grass and meadow), `snowLine`, `weathers` (which weather buttons it offers), `weather` (the one to begin in), `presets` (changes to a weather, e.g. `{ golden: { sun: 8 } }`) and `scenePlan` (the weather in scenery mode). Anything left out keeps the valley's setting.
+  - `themes`: other looks chosen with `?theme=`, each a `look` laid over the route's own, e.g. the valley's `christmas`. `ctx.theme` says which one is on.
+  - `scenery(ctx)`: everything else on the route: woods, buildings, animals, smoke. Add meshes to `ctx.scene`. Shared pieces to build with: `ctx.trees.pine({ snow })` or `ctx.trees.broadleaf()`, then `ctx.trees.plant(kind, spots)`; `ctx.stamp(x, z, r, amt)` to cut the meadow grass short (pasture, stubble); `ctx.tintGround(x, z, r, colour)` to recolour the ground; and `ctx.lights` for glowing points. `ctx.meshH(x, z)` is the ground's height and `ctx.nearRoad(x, z)` the distance to the road.
+
+  To start a new route, copy `routes/_template/` to a new folder and follow the notes in its `route.js`: a short, commented example (an oval through farmland, with clumps of trees and kilometre posts) that uses each of these. Try it as it is with `?route=_template`. A route's own textures or images go in its folder and load from `ctx.dir`. When you change a `route.js` on the published site, bump `ROUTE_V` in `index.html` so browsers fetch the new copy.
 - `workouts/` – the workouts that come with the ride, one folder each, so adding or removing a workout means adding or removing its folder and nothing else:
 
   ```
@@ -52,7 +77,7 @@ Then open http://localhost:8791/.
   `checkins` make the coach read out live numbers every few minutes (`every`, from `first_after` seconds in), taking turns between heart rate ("Let's look at your heart rate. 142 beats per minute. That is very solid.") and power with cadence. Each is put together from short clips: a phrase, a number, a unit and a verdict. Heart rate is judged against Max HR in the Workout panel and the step's intensity; power against the target. The numbers (30–220, then watts in fives to 600) are spoken once per voice into a shared `workouts/_shared/numbers-…/` folder.
   `voice` is a built-in pocket-tts voice (alba, eve, marius, …) or a voice file in the project, such as `voices/announcer.safetensors` made with `uvx pocket-tts export-voice <audio> voices/announcer.safetensors` (exporting needs Kyutai's gated voice-cloning weights; using the file does not). Export it with the same `--language` as the coach file.
   It writes small .m4a clips and a `manifest.json` to the workout's `audio/` folder, and only re-speaks lines that changed. A line with no clip is read by the browser's own voice. The Coach voice checkbox in the Workout panel turns it off.
-- `tools/` – scripts that build the Leckhampton course data, and `trainer-probe.html` for finding out how a trainer talks over Bluetooth.
+- `tools/` – scripts that build the Leckhampton route's data, and `trainer-probe.html` for finding out how a trainer talks over Bluetooth.
 - `deploy.sh` – publishes to Spacefast.
 
 ## Credits
@@ -66,4 +91,4 @@ Then open http://localhost:8791/.
 
 The code is released under the MIT licence: see `LICENSE`. Use it, change it, build your own ride.
 
-The MIT licence covers the code only. The course data in `assets/leckhampton.js` and `assets/leckhampton_osm.js` is derived from the sources credited above and stays under their terms: the Open Government Licence v3.0 for the terrain and the ODbL for the OpenStreetMap data. If you share or adapt that data, keep those credits.
+The MIT licence covers the code only. The route data in `routes/leckhampton/data.js` and `routes/leckhampton/osm.js` is derived from the sources credited above and stays under their terms: the Open Government Licence v3.0 for the terrain and the ODbL for the OpenStreetMap data. If you share or adapt that data, keep those credits.

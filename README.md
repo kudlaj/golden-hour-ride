@@ -6,11 +6,12 @@ Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-h
 
 ## What's in it
 
-- Two courses: an invented mountain valley, and a real 11.9 km Leckhampton loop built from Environment Agency lidar, dressed as the 19th-century hill (sheep, hay stooks, quarry smoke).
+- Three courses: an invented mountain valley, a fictional Scottish Highlands loop through lochside pines and heather moorland (`?route=highlands`), and a real 11.9 km Leckhampton loop built from Environment Agency lidar, dressed as the 19th-century hill (sheep, hay stooks, quarry smoke).
 - Four looks: Golden, Overcast, Rain and Mist. Buttons at the top, keys 1–4, or by voice. (A fifth, Starry, is still being worked on: it only appears on a local copy, on key 5.)
 - A Christmas ride: add `?theme=christmas` to the valley course for a snowy evening, with falling snow, fairy lights in the pines and lit chalets. It adds a Snow look; say "snow" to bring it back.
 - Scenery mode: add `?scenery` and the ride drifts along on its own at a steady pace with nothing on screen, the weather slowly changing, for leaving on in the background. `?scenery=nobars` also hides the handlebars, for filming.
 - Skip forward and back 250 m with the arrow keys.
+- Full screen: the Full screen button or the F key; F, the button or Esc leave it. (Not on iPhone, where Safari has no full screen for pages.)
 - Hide everything on screen for a clean view: the Hide info button, the H key, or say "hide". Press H, click, or say "show" to bring it back.
 - Power from a slider, or from a Bluetooth trainer (Chrome or Edge). If the trainer supports resistance control (FTMS, or Bkool's own Bluetooth control on a Bkool Smart Pro 3 / Zycle Smart ZPro), the ride also sends it the road gradient, so climbs feel harder; the button shows "Trainer: power and gradient" or "Trainer: power only". The trainer feels half the road gradient by default; the − and + buttons beside the trainer button change that in steps of 10 %, from off to the full gradient, and the choice is kept in the browser (`?hills=` sets it for one visit). With voice on, say "easier" or "harder" to move it by 20 %, "flat" for off, or "full" for all of it. The last trainer is remembered: the button reads "Reconnect trainer" and rejoins it without the browser's device list where Chrome allows that, and a dropped connection is retried automatically.
 - A coach on screen during workouts: a small 3D window with a rider on a spin bike, seen from the front, who pedals at your cadence, leans in harder in the efforts, looks at you and talks along with the coach's voice, blinks, and smiles and raises a fist on the lively lines. He is drawn like a film cartoon, under a blue sky: a big round head with large amber eyes that glance about, thick brows, rosy cheeks and a wide smile; smooth one-piece arms, legs and body; soft skin, and light reflected in the eyes, the helmet and the steel. Turn it off with "Coach on screen" in the Workout panel.
@@ -37,6 +38,8 @@ Then open http://localhost:8791/.
   routes/
     valley/
       route.js          the invented valley, and its Christmas theme
+    highlands/
+      route.js          the fictional Highland loch loop
     leckhampton/
       route.js          the Leckhampton Hill loop
       data.js, osm.js   its road, ground and map data, written by tools/build_leckhampton*.py

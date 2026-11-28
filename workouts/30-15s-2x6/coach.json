@@ -1,0 +1,682 @@
+{
+  "workout": "workout.json",
+  "language": "english",
+  "voice": "voices/announcer.safetensors",
+  "temperature": 0.7,
+  "rules": {
+    "after_seconds_off": 8,
+    "min_gap": 30,
+    "quiet_after_step_start": 15,
+    "cadence_tolerance": 8,
+    "praise_after": 120
+  },
+  "steps": [
+    {
+      "step": 1,
+      "cues": [
+        {
+          "id": "s1-start",
+          "at": 0,
+          "text": "Welcome in Jürgen! ... Water close, towel closer. Today is a thirty-fifteens day. Forty minutes, and two sets of short, sharp efforts near the end. For now, nice and easy. Just get the legs turning."
+        },
+        {
+          "id": "s1-what",
+          "at": 45,
+          "text": "So, what are thirty-fifteens? Exactly what the name says. Thirty seconds hard, fifteen seconds easy, again and again. Today we do six of them in a row, then a short break, then six more."
+        },
+        {
+          "id": "s1-hard",
+          "at": 110,
+          "text": "How hard? About a hundred and twenty percent of your FTP. That's above threshold, but well below a sprint. Think of the pace you could hold for maybe four or five minutes, flat out."
+        },
+        {
+          "id": "s1-fan",
+          "at": 170,
+          "text": "Get that fan on you. Short intervals heat you up fast, and there's no breeze indoors."
+        },
+        {
+          "id": "s1-plan",
+          "at": 220,
+          "text": "The plan before we get there. A few openers, a ramp, eight minutes of tempo, another ramp, and then the two sets. Lots of variety today. The time will fly."
+        },
+        {
+          "id": "s1-end",
+          "before_end": 25,
+          "text": "Last few seconds of the warm-up. Next up, four quick openers. Thirty seconds each, nothing scary."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "cues": [
+        {
+          "id": "s2-start",
+          "at": 0,
+          "text": "Opener one. Just a steady spin. Let the trainer settle."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "cues": [
+        {
+          "id": "s3-start",
+          "at": 0,
+          "text": "Now lift it! Ninety-five percent. Wake the legs up."
+        },
+        {
+          "id": "s3-end",
+          "before_end": 8,
+          "text": "And ease."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "cues": [
+        {
+          "id": "s4-start",
+          "at": 0,
+          "text": "Easy again. Shake out the shoulders."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "cues": [
+        {
+          "id": "s5-start",
+          "at": 0,
+          "text": "Once more, up to ninety-five. Smooth and quick."
+        },
+        {
+          "id": "s5-end",
+          "before_end": 8,
+          "text": "Good. That's the openers done."
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "cues": [
+        {
+          "id": "s6-start",
+          "at": 0,
+          "text": "Now a three-minute ramp. It climbs slowly from easy to just over threshold. Let the trainer do the work, you just keep the cadence up."
+        },
+        {
+          "id": "s6-60",
+          "at": 60,
+          "text": "Openers and ramps like this tell your body what's coming. Heart rate goes up, breathing deepens, and the muscles get their blood flowing. That way the first real effort doesn't come as a shock."
+        },
+        {
+          "id": "s6-120",
+          "at": 120,
+          "text": "Last minute of the ramp. It gets properly firm now. Stay seated, stay relaxed."
+        },
+        {
+          "id": "s6-end",
+          "before_end": 20,
+          "text": "Top of the ramp! Hold on. We drop down to tempo in a moment."
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "cues": [
+        {
+          "id": "s7-start",
+          "at": 0,
+          "text": "Tempo, eight minutes at eighty percent. Steady, a bit of pressure on the pedals, but you can still talk. While we cruise, let me tell you why thirty-fifteens are so good."
+        },
+        {
+          "id": "s7-why1",
+          "at": 45,
+          "text": "When you start a hard effort, your oxygen uptake doesn't jump up straight away. It climbs over the first minute or so. And when you ease off, it doesn't drop straight away either. It lingers."
+        },
+        {
+          "id": "s7-why2",
+          "at": 110,
+          "text": "That's the trick. Fifteen seconds is too short for your heart and lungs to really come down. So they stay up near their maximum the whole set. But your legs get a tiny break every thirty seconds, so you can keep the power high."
+        },
+        {
+          "id": "s7-why3",
+          "at": 175,
+          "text": "The result. You spend far more time near your VO two max than in one long, steady interval at the same effort. And time near the top is what pushes the top higher."
+        },
+        {
+          "id": "s7-study",
+          "at": 240,
+          "text": "This isn't just a gym myth. A Norwegian research group led by Bent Rønnestad had well-trained cyclists do sets of thirty-fifteens, against riders doing classic five-minute intervals. After ten weeks, the thirty-fifteen group improved their VO two max and their power clearly more."
+        },
+        {
+          "id": "s7-race",
+          "at": 310,
+          "text": "And out on the road, it's a familiar feeling. Attack, settle, attack again. Short climbs, crosswinds, the surges in a group ride. Thirty-fifteens teach you to go again when you're not quite recovered."
+        },
+        {
+          "id": "s7-pace",
+          "at": 370,
+          "text": "How to ride them. Stay seated, cadence high, around ninety to a hundred. Don't sprint the start of each one. The first rep should feel almost easy. The last one, not so much."
+        },
+        {
+          "id": "s7-erg",
+          "at": 420,
+          "text": "In the fifteen seconds, keep pedalling, light and quick. Never stop. If you're in ERG mode, a high cadence helps the trainer drop and lift the resistance in time."
+        },
+        {
+          "id": "s7-end",
+          "before_end": 20,
+          "text": "Tempo done. One more ramp, then set one. Take a sip now, there won't be time in the set."
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "cues": [
+        {
+          "id": "s8-start",
+          "at": 0,
+          "text": "Second ramp, three minutes. This one leads us straight into the first set."
+        },
+        {
+          "id": "s8-60",
+          "at": 60,
+          "text": "Here's set one. Six times thirty seconds at a hundred and twenty percent, each followed by fifteen seconds at sixty. Four and a half minutes in total. Count the reps, not the seconds."
+        },
+        {
+          "id": "s8-120",
+          "at": 120,
+          "text": "One minute to go. Get comfortable. Hands relaxed, elbows soft. Breathe out fully."
+        },
+        {
+          "id": "s8-end",
+          "before_end": 15,
+          "text": "Here it comes. Set one, rep one, in a few seconds."
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "cues": [
+        {
+          "id": "ar1-go",
+          "at": 0,
+          "text": "Go! Rep one. Smooth, don't sprint."
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "cues": [
+        {
+          "id": "ar1-ease",
+          "at": 0,
+          "text": "Easy. Keep the legs turning."
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "cues": [
+        {
+          "id": "ar2-go",
+          "at": 0,
+          "text": "Rep two. Find the rhythm."
+        },
+        {
+          "id": "ar2-10",
+          "before_end": 10,
+          "text": "Ten seconds."
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "cues": [
+        {
+          "id": "ar2-ease",
+          "at": 0,
+          "text": "Ease off. Breathe out."
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "cues": [
+        {
+          "id": "ar3-go",
+          "at": 0,
+          "text": "Rep three. Halfway through the set."
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "cues": [
+        {
+          "id": "ar3-ease",
+          "at": 0,
+          "text": "Spin it out. Three to go."
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "cues": [
+        {
+          "id": "ar4-go",
+          "at": 0,
+          "text": "Rep four. Breathe, stay seated."
+        },
+        {
+          "id": "ar4-10",
+          "before_end": 10,
+          "text": "Ten seconds, hold it."
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "cues": [
+        {
+          "id": "ar4-ease",
+          "at": 0,
+          "text": "Easy. Shoulders down."
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "cues": [
+        {
+          "id": "ar5-go",
+          "at": 0,
+          "text": "Rep five. Cadence up!"
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "cues": [
+        {
+          "id": "ar5-ease",
+          "at": 0,
+          "text": "Last rest. One more to go."
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "cues": [
+        {
+          "id": "ar6-go",
+          "at": 0,
+          "text": "Last one of the set! Everything smooth."
+        },
+        {
+          "id": "ar6-10",
+          "before_end": 10,
+          "text": "Ten seconds! Finish it."
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "cues": [
+        {
+          "id": "s21-start",
+          "at": 0,
+          "text": "Set one, done! Great work. Three minutes easy now. Breathe deep, take a drink."
+        },
+        {
+          "id": "s21-feel",
+          "at": 30,
+          "text": "Notice how your breathing stayed high through the whole set, even in the rests? That's exactly what we're after. Your heart and lungs were working near their limit for four and a half minutes."
+        },
+        {
+          "id": "s21-15",
+          "at": 85,
+          "text": "Why only fifteen seconds of rest? In that time your muscles refill a bit of their quick energy, the phosphocreatine. Enough to go again. But not enough for the heart and lungs to switch off. Make the rest longer, and you lose that effect."
+        },
+        {
+          "id": "s21-next",
+          "at": 140,
+          "text": "Same again in a moment. If set one felt very hard, it's fine to turn the intensity down a few percent. Six good reps beat four heroic ones and two ugly ones."
+        },
+        {
+          "id": "s21-end",
+          "before_end": 12,
+          "text": "Set two, coming up. Ready."
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "cues": [
+        {
+          "id": "br1-go",
+          "at": 0,
+          "text": "Set two! Rep one. Same as before."
+        }
+      ]
+    },
+    {
+      "step": 23,
+      "cues": [
+        {
+          "id": "br1-ease",
+          "at": 0,
+          "text": "Easy. Breathe."
+        }
+      ]
+    },
+    {
+      "step": 24,
+      "cues": [
+        {
+          "id": "br2-go",
+          "at": 0,
+          "text": "Rep two. You know this rhythm."
+        },
+        {
+          "id": "br2-10",
+          "before_end": 10,
+          "text": "Ten seconds."
+        }
+      ]
+    },
+    {
+      "step": 25,
+      "cues": [
+        {
+          "id": "br2-ease",
+          "at": 0,
+          "text": "Spin. Keep it light."
+        }
+      ]
+    },
+    {
+      "step": 26,
+      "cues": [
+        {
+          "id": "br3-go",
+          "at": 0,
+          "text": "Rep three. Halfway!"
+        }
+      ]
+    },
+    {
+      "step": 27,
+      "cues": [
+        {
+          "id": "br3-ease",
+          "at": 0,
+          "text": "Easy. Three more."
+        }
+      ]
+    },
+    {
+      "step": 28,
+      "cues": [
+        {
+          "id": "br4-go",
+          "at": 0,
+          "text": "Rep four. Head up, stay smooth."
+        },
+        {
+          "id": "br4-10",
+          "before_end": 10,
+          "text": "Ten seconds, hold it."
+        }
+      ]
+    },
+    {
+      "step": 29,
+      "cues": [
+        {
+          "id": "br4-ease",
+          "at": 0,
+          "text": "Breathe out. Relax the hands."
+        }
+      ]
+    },
+    {
+      "step": 30,
+      "cues": [
+        {
+          "id": "br5-go",
+          "at": 0,
+          "text": "Rep five. Only two left."
+        },
+        {
+          "id": "br5-10",
+          "before_end": 10,
+          "text": "Keep it going."
+        }
+      ]
+    },
+    {
+      "step": 31,
+      "cues": [
+        {
+          "id": "br5-ease",
+          "at": 0,
+          "text": "Last rest of the day."
+        }
+      ]
+    },
+    {
+      "step": 32,
+      "cues": [
+        {
+          "id": "br6-go",
+          "at": 0,
+          "text": "Final rep of the day! Make it count."
+        },
+        {
+          "id": "br6-10",
+          "before_end": 10,
+          "text": "Ten seconds! Bring it home."
+        }
+      ]
+    },
+    {
+      "step": 33,
+      "cues": [
+        {
+          "id": "br6-ease",
+          "at": 0,
+          "text": "Done! Brilliant. Keep spinning."
+        }
+      ]
+    },
+    {
+      "step": 34,
+      "cues": [
+        {
+          "id": "s34-start",
+          "at": 15,
+          "text": "That's the hard part done! Twelve reps at a hundred and twenty percent. Two easy minutes, then the cool-down."
+        },
+        {
+          "id": "s34-70",
+          "at": 70,
+          "text": "Let the breathing settle on its own. Drink something. Your legs might feel buzzy. That's normal after work like this."
+        }
+      ]
+    },
+    {
+      "step": 35,
+      "cues": [
+        {
+          "id": "s35-start",
+          "at": 0,
+          "text": "Cool-down. Five minutes, getting easier all the time. Nothing to do but spin."
+        },
+        {
+          "id": "s35-adapt",
+          "at": 40,
+          "text": "What did today build? Mostly the top end of your aerobic engine. A bigger VO two max means more room above threshold. Over the weeks, that tends to lift your FTP too, because you raise the ceiling it sits under."
+        },
+        {
+          "id": "s35-often",
+          "at": 110,
+          "text": "These are hard sessions. Once a week is plenty, twice at most, with easy days around them. Most of your riding should still be calm and steady. The intensity only works if you recover from it."
+        },
+        {
+          "id": "s35-progress",
+          "at": 180,
+          "text": "How to progress. When two sets of six feel controlled, go to eight reps, then ten, then add a third set. The riders in that Norwegian study worked up to three sets of thirteen. Keep the power the same, build the volume."
+        },
+        {
+          "id": "s35-last",
+          "at": 240,
+          "text": "Last minute. Easy legs, long breaths. After the ride, a proper meal with carbs and protein."
+        }
+      ]
+    }
+  ],
+  "finish": {
+    "id": "finish",
+    "text": "And that's it! Two sets of thirty-fifteens, done. That's real VO two max work, and you got it in under forty minutes. Drink, eat, rest. See you next ride!"
+  },
+  "checkins": {
+    "every": 240,
+    "first_after": 150,
+    "units": {
+      "bpm": "beats per minute.",
+      "watts": "watts.",
+      "watts_and": "watts, and",
+      "rpm": "r p m."
+    },
+    "heart_rate": {
+      "intro": [
+        {
+          "id": "hr-intro-1",
+          "text": "Let's look at your heart rate."
+        },
+        {
+          "id": "hr-intro-2",
+          "text": "Quick check on the heart rate."
+        }
+      ],
+      "good": [
+        {
+          "id": "hr-good-1",
+          "text": "That is very solid."
+        },
+        {
+          "id": "hr-good-2",
+          "text": "Right where it should be."
+        }
+      ],
+      "high": [
+        {
+          "id": "hr-high-1",
+          "text": "That's a little high."
+        },
+        {
+          "id": "hr-high-2",
+          "text": "A touch higher than I'd like. Keep breathing steadily."
+        }
+      ],
+      "too_high": [
+        {
+          "id": "hr-too-high-1",
+          "text": "Watch your heart rate, slow it down a bit."
+        },
+        {
+          "id": "hr-too-high-2",
+          "text": "That's high. Ease off a little and let it come down."
+        }
+      ]
+    },
+    "power": {
+      "intro": [
+        {
+          "id": "pw-intro-1",
+          "text": "What about the power numbers?"
+        },
+        {
+          "id": "pw-intro-2",
+          "text": "Let's check the power."
+        }
+      ],
+      "good": [
+        {
+          "id": "pw-good-1",
+          "text": "This is great, keep it up."
+        },
+        {
+          "id": "pw-good-2",
+          "text": "Spot on. Keep doing exactly that."
+        }
+      ],
+      "high": [
+        {
+          "id": "pw-high-1",
+          "text": "That's a bit over the target. Ease off slightly."
+        }
+      ],
+      "low": [
+        {
+          "id": "pw-low-1",
+          "text": "That's a little under the target. Push just a bit more."
+        }
+      ]
+    }
+  },
+  "feedback": {
+    "power_high": [
+      {
+        "id": "hi-1",
+        "text": "A little hot! Ease back. Save it for the intervals."
+      },
+      {
+        "id": "hi-2",
+        "text": "Bring it back to the target. No extra points for extra watts."
+      }
+    ],
+    "power_low": [
+      {
+        "id": "lo-1",
+        "text": "Just under the target. Lift the cadence and let the trainer catch up."
+      },
+      {
+        "id": "lo-2",
+        "text": "Power's dipped a little. Find your rhythm again."
+      },
+      {
+        "id": "lo-3",
+        "text": "A bit below. If the legs are empty today, it's okay to lower the intensity."
+      }
+    ],
+    "cadence_high": [
+      {
+        "id": "cad-hi-1",
+        "text": "Legs are spinning quick! Bring the cadence down a touch."
+      }
+    ],
+    "cadence_low": [
+      {
+        "id": "cad-lo-1",
+        "text": "Cadence is dropping. Lift it before it gets heavy."
+      },
+      {
+        "id": "cad-lo-2",
+        "text": "Quicker legs! A high cadence makes these much easier."
+      }
+    ],
+    "on_target": [
+      {
+        "id": "ok-1",
+        "text": "Spot on. Steady and controlled, exactly right."
+      },
+      {
+        "id": "ok-2",
+        "text": "That's it. Keep doing exactly what you're doing."
+      }
+    ]
+  }
+}

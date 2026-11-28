@@ -1,0 +1,507 @@
+{
+  "language": "english",
+  "voice": "voices/announcer.safetensors",
+  "numbers": "numbers-2c87d098d4",
+  "clips": {
+    "s1-start": {
+      "file": "s1-start-07c81bba3820.m4a",
+      "hash": "07c81bba3820",
+      "seconds": 15.44
+    },
+    "s1-what": {
+      "file": "s1-what-d67d5c594551.m4a",
+      "hash": "d67d5c594551",
+      "seconds": 14.08
+    },
+    "s1-hard": {
+      "file": "s1-hard-6b0de4ee7d81.m4a",
+      "hash": "6b0de4ee7d81",
+      "seconds": 12.16
+    },
+    "s1-fan": {
+      "file": "s1-fan-59e4f4ffa52c.m4a",
+      "hash": "59e4f4ffa52c",
+      "seconds": 6.64
+    },
+    "s1-plan": {
+      "file": "s1-plan-567540c8b981.m4a",
+      "hash": "567540c8b981",
+      "seconds": 12.16
+    },
+    "s1-end": {
+      "file": "s1-end-e74581068e4c.m4a",
+      "hash": "e74581068e4c",
+      "seconds": 7.84
+    },
+    "s2-start": {
+      "file": "s2-start-d49b235b2a78.m4a",
+      "hash": "d49b235b2a78",
+      "seconds": 4.88
+    },
+    "s3-start": {
+      "file": "s3-start-53aad37c2dc3.m4a",
+      "hash": "53aad37c2dc3",
+      "seconds": 4.64
+    },
+    "s3-end": {
+      "file": "s3-end-53c47e2043ba.m4a",
+      "hash": "53c47e2043ba",
+      "seconds": 1.76
+    },
+    "s4-start": {
+      "file": "s4-start-618b0dcec7fc.m4a",
+      "hash": "618b0dcec7fc",
+      "seconds": 3.28
+    },
+    "s5-start": {
+      "file": "s5-start-665980a81bd0.m4a",
+      "hash": "665980a81bd0",
+      "seconds": 4.72
+    },
+    "s5-end": {
+      "file": "s5-end-7ad85e047535.m4a",
+      "hash": "7ad85e047535",
+      "seconds": 2.56
+    },
+    "s6-start": {
+      "file": "s6-start-234a5647d19a.m4a",
+      "hash": "234a5647d19a",
+      "seconds": 9.76
+    },
+    "s6-60": {
+      "file": "s6-60-b1df737526d2.m4a",
+      "hash": "b1df737526d2",
+      "seconds": 12.16
+    },
+    "s6-120": {
+      "file": "s6-120-82f2de79a0aa.m4a",
+      "hash": "82f2de79a0aa",
+      "seconds": 6.72
+    },
+    "s6-end": {
+      "file": "s6-end-3b7d2f1d7176.m4a",
+      "hash": "3b7d2f1d7176",
+      "seconds": 4.8
+    },
+    "s7-start": {
+      "file": "s7-start-5524f7fcf4e3.m4a",
+      "hash": "5524f7fcf4e3",
+      "seconds": 12.48
+    },
+    "s7-why1": {
+      "file": "s7-why1-b125cb9594ba.m4a",
+      "hash": "b125cb9594ba",
+      "seconds": 12.08
+    },
+    "s7-why2": {
+      "file": "s7-why2-222972409d9e.m4a",
+      "hash": "222972409d9e",
+      "seconds": 14.88
+    },
+    "s7-why3": {
+      "file": "s7-why3-8d2d31ad4679.m4a",
+      "hash": "8d2d31ad4679",
+      "seconds": 11.04
+    },
+    "s7-study": {
+      "file": "s7-study-2abbaef90db5.m4a",
+      "hash": "2abbaef90db5",
+      "seconds": 19.68
+    },
+    "s7-race": {
+      "file": "s7-race-eb514e172d2f.m4a",
+      "hash": "eb514e172d2f",
+      "seconds": 13.68
+    },
+    "s7-pace": {
+      "file": "s7-pace-f0c3d762c368.m4a",
+      "hash": "f0c3d762c368",
+      "seconds": 12.88
+    },
+    "s7-erg": {
+      "file": "s7-erg-4610eeb86a21.m4a",
+      "hash": "4610eeb86a21",
+      "seconds": 12.32
+    },
+    "s7-end": {
+      "file": "s7-end-0eb8957a42b7.m4a",
+      "hash": "0eb8957a42b7",
+      "seconds": 6.56
+    },
+    "s8-start": {
+      "file": "s8-start-6c3c5fb69d5c.m4a",
+      "hash": "6c3c5fb69d5c",
+      "seconds": 5.28
+    },
+    "s8-60": {
+      "file": "s8-60-5558c29be7d6.m4a",
+      "hash": "5558c29be7d6",
+      "seconds": 13.36
+    },
+    "s8-120": {
+      "file": "s8-120-7d2a82deaecc.m4a",
+      "hash": "7d2a82deaecc",
+      "seconds": 7.76
+    },
+    "s8-end": {
+      "file": "s8-end-ee15811aa481.m4a",
+      "hash": "ee15811aa481",
+      "seconds": 5.2
+    },
+    "ar1-go": {
+      "file": "ar1-go-de528e3023a3.m4a",
+      "hash": "de528e3023a3",
+      "seconds": 3.6
+    },
+    "ar1-ease": {
+      "file": "ar1-ease-aaf59982a1f1.m4a",
+      "hash": "aaf59982a1f1",
+      "seconds": 2.64
+    },
+    "ar2-go": {
+      "file": "ar2-go-d301dfad1f97.m4a",
+      "hash": "d301dfad1f97",
+      "seconds": 3.04
+    },
+    "ar2-10": {
+      "file": "ar2-10-76ce37a89ed4.m4a",
+      "hash": "76ce37a89ed4",
+      "seconds": 1.84
+    },
+    "ar2-ease": {
+      "file": "ar2-ease-0f7a7c90527d.m4a",
+      "hash": "0f7a7c90527d",
+      "seconds": 2.48
+    },
+    "ar3-go": {
+      "file": "ar3-go-0fdb0ac80c46.m4a",
+      "hash": "0fdb0ac80c46",
+      "seconds": 2.96
+    },
+    "ar3-ease": {
+      "file": "ar3-ease-5f20a861a5c3.m4a",
+      "hash": "5f20a861a5c3",
+      "seconds": 2.72
+    },
+    "ar4-go": {
+      "file": "ar4-go-55047264d229.m4a",
+      "hash": "55047264d229",
+      "seconds": 3.36
+    },
+    "ar4-10": {
+      "file": "ar4-10-56952ce8298c.m4a",
+      "hash": "56952ce8298c",
+      "seconds": 2.24
+    },
+    "ar4-ease": {
+      "file": "ar4-ease-1c4d1c7c07d7.m4a",
+      "hash": "1c4d1c7c07d7",
+      "seconds": 2.72
+    },
+    "ar5-go": {
+      "file": "ar5-go-f76d7d4ccff4.m4a",
+      "hash": "f76d7d4ccff4",
+      "seconds": 2.64
+    },
+    "ar5-ease": {
+      "file": "ar5-ease-00eec61e5fe9.m4a",
+      "hash": "00eec61e5fe9",
+      "seconds": 3.04
+    },
+    "ar6-go": {
+      "file": "ar6-go-7877ba803324.m4a",
+      "hash": "7877ba803324",
+      "seconds": 3.28
+    },
+    "ar6-10": {
+      "file": "ar6-10-599871b3bd4c.m4a",
+      "hash": "599871b3bd4c",
+      "seconds": 2.72
+    },
+    "s21-start": {
+      "file": "s21-start-b15d775cc614.m4a",
+      "hash": "b15d775cc614",
+      "seconds": 6.56
+    },
+    "s21-feel": {
+      "file": "s21-feel-fafde18384d7.m4a",
+      "hash": "fafde18384d7",
+      "seconds": 11.44
+    },
+    "s21-15": {
+      "file": "s21-15-05609eae419d.m4a",
+      "hash": "05609eae419d",
+      "seconds": 17.2
+    },
+    "s21-next": {
+      "file": "s21-next-04fb3edc37ca.m4a",
+      "hash": "04fb3edc37ca",
+      "seconds": 11.84
+    },
+    "s21-end": {
+      "file": "s21-end-c41870c24540.m4a",
+      "hash": "c41870c24540",
+      "seconds": 2.8
+    },
+    "br1-go": {
+      "file": "br1-go-c61871b7cc56.m4a",
+      "hash": "c61871b7cc56",
+      "seconds": 3.84
+    },
+    "br1-ease": {
+      "file": "br1-ease-218eefae9dc6.m4a",
+      "hash": "218eefae9dc6",
+      "seconds": 2.24
+    },
+    "br2-go": {
+      "file": "br2-go-165ed6078558.m4a",
+      "hash": "165ed6078558",
+      "seconds": 2.8
+    },
+    "br2-10": {
+      "file": "br2-10-76ce37a89ed4.m4a",
+      "hash": "76ce37a89ed4",
+      "seconds": 1.76
+    },
+    "br2-ease": {
+      "file": "br2-ease-f8381fa712c3.m4a",
+      "hash": "f8381fa712c3",
+      "seconds": 2.24
+    },
+    "br3-go": {
+      "file": "br3-go-5a80ebb45462.m4a",
+      "hash": "5a80ebb45462",
+      "seconds": 2.48
+    },
+    "br3-ease": {
+      "file": "br3-ease-c95b180296db.m4a",
+      "hash": "c95b180296db",
+      "seconds": 2.32
+    },
+    "br4-go": {
+      "file": "br4-go-0a3582049cb1.m4a",
+      "hash": "0a3582049cb1",
+      "seconds": 3.52
+    },
+    "br4-10": {
+      "file": "br4-10-56952ce8298c.m4a",
+      "hash": "56952ce8298c",
+      "seconds": 1.92
+    },
+    "br4-ease": {
+      "file": "br4-ease-a7b6165fb5f4.m4a",
+      "hash": "a7b6165fb5f4",
+      "seconds": 3.04
+    },
+    "br5-go": {
+      "file": "br5-go-604ee290437f.m4a",
+      "hash": "604ee290437f",
+      "seconds": 3.28
+    },
+    "br5-10": {
+      "file": "br5-10-3ea54c79879a.m4a",
+      "hash": "3ea54c79879a",
+      "seconds": 1.36
+    },
+    "br5-ease": {
+      "file": "br5-ease-a75793572f89.m4a",
+      "hash": "a75793572f89",
+      "seconds": 1.84
+    },
+    "br6-go": {
+      "file": "br6-go-5f45e1bec8c9.m4a",
+      "hash": "5f45e1bec8c9",
+      "seconds": 3.36
+    },
+    "br6-10": {
+      "file": "br6-10-da96b27c2179.m4a",
+      "hash": "da96b27c2179",
+      "seconds": 2.8
+    },
+    "br6-ease": {
+      "file": "br6-ease-88d24882e710.m4a",
+      "hash": "88d24882e710",
+      "seconds": 3.2
+    },
+    "s34-start": {
+      "file": "s34-start-1521d33c3551.m4a",
+      "hash": "1521d33c3551",
+      "seconds": 6.56
+    },
+    "s34-70": {
+      "file": "s34-70-05d8a08a8118.m4a",
+      "hash": "05d8a08a8118",
+      "seconds": 8.72
+    },
+    "s35-start": {
+      "file": "s35-start-5dc238d781d7.m4a",
+      "hash": "5dc238d781d7",
+      "seconds": 6.64
+    },
+    "s35-adapt": {
+      "file": "s35-adapt-3bebf872e4e9.m4a",
+      "hash": "3bebf872e4e9",
+      "seconds": 15.12
+    },
+    "s35-often": {
+      "file": "s35-often-c2fe787a634e.m4a",
+      "hash": "c2fe787a634e",
+      "seconds": 13.12
+    },
+    "s35-progress": {
+      "file": "s35-progress-9dc3d18ba31b.m4a",
+      "hash": "9dc3d18ba31b",
+      "seconds": 15.6
+    },
+    "s35-last": {
+      "file": "s35-last-25653954537b.m4a",
+      "hash": "25653954537b",
+      "seconds": 7.84
+    },
+    "finish": {
+      "file": "finish-005b34bff8d0.m4a",
+      "hash": "005b34bff8d0",
+      "seconds": 12.16
+    },
+    "hi-1": {
+      "file": "hi-1-95a5f24684fa.m4a",
+      "hash": "95a5f24684fa",
+      "seconds": 4.88
+    },
+    "hi-2": {
+      "file": "hi-2-2d3914cafbdd.m4a",
+      "hash": "2d3914cafbdd",
+      "seconds": 4.56
+    },
+    "lo-1": {
+      "file": "lo-1-99724caceccd.m4a",
+      "hash": "99724caceccd",
+      "seconds": 5.12
+    },
+    "lo-2": {
+      "file": "lo-2-7406f6fbe92d.m4a",
+      "hash": "7406f6fbe92d",
+      "seconds": 3.2
+    },
+    "lo-3": {
+      "file": "lo-3-54f8a089f18c.m4a",
+      "hash": "54f8a089f18c",
+      "seconds": 6.08
+    },
+    "cad-hi-1": {
+      "file": "cad-hi-1-03f43c9d1a58.m4a",
+      "hash": "03f43c9d1a58",
+      "seconds": 4.4
+    },
+    "cad-lo-1": {
+      "file": "cad-lo-1-d5a0f2aee83f.m4a",
+      "hash": "d5a0f2aee83f",
+      "seconds": 3.44
+    },
+    "cad-lo-2": {
+      "file": "cad-lo-2-1be5e340296b.m4a",
+      "hash": "1be5e340296b",
+      "seconds": 4.48
+    },
+    "ok-1": {
+      "file": "ok-1-8ec81c9408fd.m4a",
+      "hash": "8ec81c9408fd",
+      "seconds": 4.48
+    },
+    "ok-2": {
+      "file": "ok-2-c3b4c9364cdd.m4a",
+      "hash": "c3b4c9364cdd",
+      "seconds": 3.36
+    },
+    "hr-intro-1": {
+      "file": "hr-intro-1-f4e641ff9c6c.m4a",
+      "hash": "f4e641ff9c6c",
+      "seconds": 1.92
+    },
+    "hr-intro-2": {
+      "file": "hr-intro-2-1ce79c2bc11b.m4a",
+      "hash": "1ce79c2bc11b",
+      "seconds": 2.32
+    },
+    "hr-good-1": {
+      "file": "hr-good-1-cb00c80f0240.m4a",
+      "hash": "cb00c80f0240",
+      "seconds": 2.4
+    },
+    "hr-good-2": {
+      "file": "hr-good-2-c84a1452a93d.m4a",
+      "hash": "c84a1452a93d",
+      "seconds": 1.84
+    },
+    "hr-high-1": {
+      "file": "hr-high-1-b5e35b902b2e.m4a",
+      "hash": "b5e35b902b2e",
+      "seconds": 1.68
+    },
+    "hr-high-2": {
+      "file": "hr-high-2-30a87351da0c.m4a",
+      "hash": "30a87351da0c",
+      "seconds": 3.76
+    },
+    "hr-too-high-1": {
+      "file": "hr-too-high-1-4e742df630cd.m4a",
+      "hash": "4e742df630cd",
+      "seconds": 2.88
+    },
+    "hr-too-high-2": {
+      "file": "hr-too-high-2-cb306706f3c4.m4a",
+      "hash": "cb306706f3c4",
+      "seconds": 3.84
+    },
+    "pw-intro-1": {
+      "file": "pw-intro-1-36cc86db0e2e.m4a",
+      "hash": "36cc86db0e2e",
+      "seconds": 2.0
+    },
+    "pw-intro-2": {
+      "file": "pw-intro-2-d3efcb2c3ba4.m4a",
+      "hash": "d3efcb2c3ba4",
+      "seconds": 2.08
+    },
+    "pw-good-1": {
+      "file": "pw-good-1-3b2fcc13aa1a.m4a",
+      "hash": "3b2fcc13aa1a",
+      "seconds": 2.72
+    },
+    "pw-good-2": {
+      "file": "pw-good-2-608baefc3444.m4a",
+      "hash": "608baefc3444",
+      "seconds": 3.2
+    },
+    "pw-high-1": {
+      "file": "pw-high-1-1161bda7cefd.m4a",
+      "hash": "1161bda7cefd",
+      "seconds": 3.68
+    },
+    "pw-low-1": {
+      "file": "pw-low-1-8ed1e9052852.m4a",
+      "hash": "8ed1e9052852",
+      "seconds": 3.92
+    },
+    "unit-bpm": {
+      "file": "unit-bpm-2b7271dd4bc2.m4a",
+      "hash": "2b7271dd4bc2",
+      "seconds": 1.52
+    },
+    "unit-watts": {
+      "file": "unit-watts-1661c5fdd2dc.m4a",
+      "hash": "1661c5fdd2dc",
+      "seconds": 1.36
+    },
+    "unit-watts_and": {
+      "file": "unit-watts_and-df6b539b48c7.m4a",
+      "hash": "df6b539b48c7",
+      "seconds": 1.84
+    },
+    "unit-rpm": {
+      "file": "unit-rpm-d6729d82275d.m4a",
+      "hash": "d6729d82275d",
+      "seconds": 1.92
+    }
+  }
+}

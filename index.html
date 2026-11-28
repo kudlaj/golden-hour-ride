@@ -98,6 +98,7 @@
   <button id="bt">Connect trainer</button>
   <button id="hrbtn" title="Connect a Bluetooth heart-rate monitor (chest strap or armband)">Heart rate</button>
   <span id="hills" title="How much of each hill a smart trainer makes you feel. Turn it down if the climbs are too hard; 0 % is flat."><button id="hless" aria-label="Make hills easier">−</button><span id="hval">Hills 50 %</span><button id="hmore" aria-label="Make hills harder">+</button></span>
+  <button id="fs" title="Fill the whole screen with the ride (F key; Esc leaves)">Full screen</button>
   <button id="clean" title="Hide everything on screen (H key, or say “hide”). Press H, click, or say “show” to bring it back">Hide info</button>
   <button id="wobtn" title="Ride a structured workout: power targets step by step">Workout</button>
   <button id="logbtn" title="Distance you have ridden, kept in this browser">Log</button>
@@ -195,7 +196,7 @@ const LOOK_DEFAULTS = {
 const Q = new URLSearchParams(location.search);
 const DEFAULT_ROUTE = 'valley';
 const ROUTE_ID = (Q.get('route') || Q.get('course') || DEFAULT_ROUTE).replace(/[^\w-]/g, '') || DEFAULT_ROUTE;   // ?course= is the older name
-const ROUTE_V = 1;          // bump when a route.js changes, so browsers don't reuse an old copy
+const ROUTE_V = 2;          // bump when a route.js changes, so browsers don't reuse an old copy
 window.RIDE_ROUTES = window.RIDE_ROUTES || {};
 try {
   await addScript(`routes/${ROUTE_ID}/route.js?v=${ROUTE_V}`);
@@ -584,11 +585,12 @@ for (const g of [strip(-6.8, -0.72, -3.5, 0.005, 1, 0, LEN / 5), strip(3.5, 0.00
 
 /* ---------- grass along the verge (chunks, only the near ones are drawn) ---------- */
 function grassTex() {
+  const palette = LOOK.grassPalette || ['#23360f', '#5b7824', '#cdb968', '#90a43c'];
   const [c, g] = canvas2d(256, 256);
   for (let i = 0; i < 36; i++) {
     const x = 20 + rnd() * 216, h = 110 + rnd() * 140, lean = (rnd() - 0.5) * 90, w = 5 + rnd() * 5;
     const gr = g.createLinearGradient(0, 256, 0, 256 - h);
-    gr.addColorStop(0, '#23360f'); gr.addColorStop(0.6, '#5b7824'); gr.addColorStop(1, rnd() < 0.45 ? '#cdb968' : '#90a43c');
+    gr.addColorStop(0, palette[0]); gr.addColorStop(0.6, palette[1]); gr.addColorStop(1, rnd() < 0.45 ? palette[2] : palette[3]);
     g.fillStyle = gr; g.beginPath(); g.moveTo(x - w / 2, 256);
     g.quadraticCurveTo(x + lean * 0.3, 256 - h * 0.6, x + lean, 256 - h);
     g.quadraticCurveTo(x + lean * 0.3 + w * 0.4, 256 - h * 0.6, x + w / 2, 256); g.fill();
@@ -1181,6 +1183,20 @@ const isClean = () => document.body.classList.contains('clean');
 $('clean').addEventListener('click', e => { e.stopPropagation(); setClean(true); });
 addEventListener('click', () => { if (isClean()) setClean(false); });
 addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !e.metaKey && !e.ctrlKey && !e.altKey) setClean(!isClean()); });
+// full screen: the button or the F key; Esc (or F, or the button) leaves. Safari on iPad still needs the webkit names.
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function toggleFullscreen() {
+  const d = document.documentElement;
+  if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d)?.catch?.(() => {});
+}
+const fsShow = () => { $('fs').classList.toggle('on', !!fsEl()); $('fs').textContent = fsEl() ? 'Exit full screen' : 'Full screen'; };
+if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) $('fs').hidden = true;   // iPhone: no full screen for pages
+$('fs').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+addEventListener('fullscreenchange', fsShow); addEventListener('webkitfullscreenchange', fsShow);
+addEventListener('keydown', e => {
+  if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) toggleFullscreen();
+});
 $('skip').addEventListener('click', () => skip(250));
 /* Smart trainer. Power is read from the Cycling Power service. If the trainer also has the Fitness Machine
    Service (FTMS), the game takes control of it and sends the road gradient, so climbs feel harder on the bike.

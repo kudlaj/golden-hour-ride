@@ -6,7 +6,7 @@ Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-h
 
 ## What's in it
 
-- Three courses: an invented mountain valley, a fictional Scottish Highlands loop through lochside pines and heather moorland (`?route=highlands`), and a real 11.9 km Leckhampton loop built from Environment Agency lidar, dressed as the 19th-century hill (sheep, hay stooks, quarry smoke).
+- Four courses: an invented mountain valley, a fictional Scottish Highlands loop through lochside pines and heather moorland (`?route=highlands`), and a real 11.9 km Leckhampton loop built from Environment Agency lidar, dressed as the 19th-century hill (sheep, hay stooks, quarry smoke), plus the 15.2 km Alpe d’Huez climb from the supplied Garmin track (`?route=alpe-dhuez`).
 - Four looks: Golden, Overcast, Rain and Mist. Buttons at the top, keys 1–4, or by voice. (A fifth, Starry, is still being worked on: it only appears on a local copy, on key 5.)
 - A Christmas ride: add `?theme=christmas` to the valley course for a snowy evening, with falling snow, fairy lights in the pines and lit chalets. It adds a Snow look; say "snow" to bring it back.
 - Scenery mode: add `?scenery` and the ride drifts along on its own at a steady pace with nothing on screen, the weather slowly changing, for leaving on in the background. `?scenery=nobars` also hides the handlebars, for filming.
@@ -38,6 +38,9 @@ Then open http://localhost:8791/.
   routes/
     valley/
       route.js          the invented valley, and its Christmas theme
+    alpe-dhuez/
+      route.js          the Alpine climb and its scenery
+      data.js           projected Garmin track and elevations
     highlands/
       route.js          the fictional Highland loch loop
     leckhampton/
@@ -52,7 +55,7 @@ Then open http://localhost:8791/.
 
   - `name`, `short` (on the Course button and in the ride log), `loading` (the line on the loading screen), `start` (metres along the road where the ride begins) and `credit`.
   - `load(ctx)`: optional; fetch the route's own files from `ctx.dir` with `ctx.addScript`.
-  - `road(ctx)`: the road as a closed loop of `[x, y, z]` points in metres (y up). It is smoothed into a curve.
+  - `road(ctx)`: the road as a closed loop of `[x, y, z]` points in metres (y up). It is smoothed into a curve. Set `closed: false` for a point-to-point road that restarts at the beginning after the finish.
   - `terrain(ctx)`: `{ size, cells, height(x, z), blend, shadowBake }`: a square of ground `size` metres across in `cells` steps, its height at any point, how many metres out the ground eases down to meet the road (`blend: [near, far]`), and where to bake ridge shadows that the live shadows don't reach (0 to 1).
   - `look`: how it looks. `sun` (`elev`, `az`), `sky` (`turbidity`, `rayleigh`), `hemi` (sky and ground light colours), `snow` (snow on the ground and the verges), `grass` (verge grass and meadow), `snowLine`, `weathers` (which weather buttons it offers), `weather` (the one to begin in), `presets` (changes to a weather, e.g. `{ golden: { sun: 8 } }`) and `scenePlan` (the weather in scenery mode). Anything left out keeps the valley's setting.
   - `themes`: other looks chosen with `?theme=`, each a `look` laid over the route's own, e.g. the valley's `christmas`. `ctx.theme` says which one is on.

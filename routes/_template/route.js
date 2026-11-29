@@ -8,7 +8,7 @@
    Every function is handed ctx (see README.md): three.js as ctx.THREE, the scene, ctx.rnd() for random numbers (use it
    rather than Math.random, so the world comes out the same every time), ctx.fbm(x, z) for smooth noise, and, once they
    exist, the road (ctx.P, ctx.R, ctx.N, ctx.LEN, ctx.nearRoad) and the ground (ctx.meshH).
-   A plain script, not a module, so that the page still works when opened straight from disk. */
+   A plain script, not a module. */
 window.RIDE_ROUTES._template = {
   name: 'the farmland loop',
   short: 'Farmland',                  // on the Course button and in the ride log
@@ -16,7 +16,7 @@ window.RIDE_ROUTES._template = {
   start: 0,                           // metres along the road where the ride begins
   credit: '',                         // shown in the corner: say where any real data came from
 
-  // How it looks. Anything left out keeps the valley's setting (LOOK_DEFAULTS in index.html).
+  // How it looks. Anything left out keeps the valley's setting (LOOK_DEFAULTS in src/main.js).
   look: {
     sun: { elev: 18, az: 40 },        // a higher afternoon sun, from another side
     sky: { turbidity: 4, rayleigh: 1.6 },   // clearer, paler sky

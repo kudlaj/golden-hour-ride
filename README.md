@@ -1,6 +1,6 @@
 # Golden Hour Ride
 
-A proof-of-concept indoor cycling ride that runs in the browser (Three.js, one `index.html`).
+A proof-of-concept indoor cycling ride that runs in the browser (Three.js, plain ES modules, no build step).
 
 Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-hour-ride.space.fast/?route=leckhampton
 
@@ -25,13 +25,25 @@ Live: https://golden-hour-ride.space.fast/ · Leckhampton loop: https://golden-h
 python3 -m http.server 8791
 ```
 
-Then open http://localhost:8791/.
+Then open http://localhost:8791/. The page needs a web server: opened straight from disk, the browser won't load its modules.
+
+The tests cover the parts that don't need a browser (physics, trainer and heart-rate packets, workouts) and need only Node:
+
+```bash
+node --test tests/*.test.js
+```
 
 ## Layout
 
-- `index.html` – the ride: sky, weather, road surface, grass, physics, trainer, workouts. Everything that is the same on every route.
+- `index.html`, `style.css` – the page and its look.
+- `src/main.js` – the ride: sky, weather, road surface, grass, trainer, workouts. Everything that is the same on every route. Being split up step by step into modules beside it:
+  - `src/util/` – noise and random numbers, small maths, browser storage, page helpers.
+  - `src/sim/physics.js` – power and gradient to speed.
+  - `src/devices/protocol.js` – the Bluetooth packets: FTMS, Bkool, Cycling Power, Heart Rate.
+  - `src/training/workout.js` – reading MyWhoosh files and the step and target logic.
+- `tests/` – Node tests for the modules above.
 - `coach-figure.js` – the coach on screen: how the figure looks and moves. The ride loads it, and tells it each frame the cadence, the effort and whether the coach is speaking.
-- `assets/` – the photo textures every route shares. `textures.js` is an embedded copy of them, used only when the page is opened straight from disk.
+- `assets/` – the photo textures every route shares.
 - `routes/` – the routes, one folder each, so adding or removing a route means adding or removing its folder and nothing else:
 
   ```
@@ -51,7 +63,7 @@ Then open http://localhost:8791/.
   ```
 
   `?route=<folder>` rides one (`?course=` still works); the Course button goes on to the next. Folders starting with `_` are not routes. As with the workouts, the page finds the routes from the folder listing, and `deploy.sh` writes a `routes/index.json` for the published site.
-  A `route.js` is a plain script (not a module, so the page still opens straight from disk) that adds itself to `window.RIDE_ROUTES` under its folder's name. Each of its functions is handed `ctx`: three.js, the scene, the noise and random helpers, and, as the world is built, the road and the ground. It can set:
+  A `route.js` is a plain script (not a module) that adds itself to `window.RIDE_ROUTES` under its folder's name. Each of its functions is handed `ctx`: three.js, the scene, the noise and random helpers, and, as the world is built, the road and the ground. It can set:
 
   - `name`, `short` (on the Course button and in the ride log), `loading` (the line on the loading screen), `start` (metres along the road where the ride begins) and `credit`.
   - `load(ctx)`: optional; fetch the route's own files from `ctx.dir` with `ctx.addScript`.
@@ -61,7 +73,7 @@ Then open http://localhost:8791/.
   - `themes`: other looks chosen with `?theme=`, each a `look` laid over the route's own, e.g. the valley's `christmas`. `ctx.theme` says which one is on.
   - `scenery(ctx)`: everything else on the route: woods, buildings, animals, smoke. Add meshes to `ctx.scene`. Shared pieces to build with: `ctx.trees.pine({ snow })` or `ctx.trees.broadleaf()`, then `ctx.trees.plant(kind, spots)`; `ctx.stamp(x, z, r, amt)` to cut the meadow grass short (pasture, stubble); `ctx.tintGround(x, z, r, colour)` to recolour the ground; and `ctx.lights` for glowing points. `ctx.meshH(x, z)` is the ground's height and `ctx.nearRoad(x, z)` the distance to the road.
 
-  To start a new route, copy `routes/_template/` to a new folder and follow the notes in its `route.js`: a short, commented example (an oval through farmland, with clumps of trees and kilometre posts) that uses each of these. Try it as it is with `?route=_template`. A route's own textures or images go in its folder and load from `ctx.dir`. When you change a `route.js` on the published site, bump `ROUTE_V` in `index.html` so browsers fetch the new copy.
+  To start a new route, copy `routes/_template/` to a new folder and follow the notes in its `route.js`: a short, commented example (an oval through farmland, with clumps of trees and kilometre posts) that uses each of these. Try it as it is with `?route=_template`. A route's own textures or images go in its folder and load from `ctx.dir`. When you change a `route.js` on the published site, bump `ROUTE_V` in `src/main.js` so browsers fetch the new copy.
 - `workouts/` – the workouts that come with the ride, one folder each, so adding or removing a workout means adding or removing its folder and nothing else:
 
   ```

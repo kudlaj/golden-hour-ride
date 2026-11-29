@@ -1,0 +1,65 @@
+html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; }
+body { font: 500 14px/1.2 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; }
+canvas#c { display: block; width: 100vw; height: 100vh; }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0a09;
+  letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: #cdb99a; transition: opacity .8s; }
+#hud { position: fixed; left: 30px; bottom: 26px; display: flex; gap: 26px;
+  text-shadow: 0 1px 12px rgba(0,0,0,.55); font-variant-numeric: tabular-nums; pointer-events: none; }
+#hud div { text-align: left; min-width: 70px; }
+#hud b { display: block; font-size: 30px; font-weight: 300; letter-spacing: -.01em; }
+#hud span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+#ctl { position: fixed; top: 18px; right: 18px; left: 18px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px 12px;
+  font-size: 11px; letter-spacing: .08em; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+#ctl input { width: 150px; accent-color: #ffcf8f; }
+#ctl button { font: inherit; color: #fff; background: rgba(20,16,12,.45); border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px; padding: 7px 13px; cursor: pointer; backdrop-filter: blur(6px); }
+#ctl button:hover { background: rgba(20,16,12,.7); }
+#ctl button.on { background: rgba(255,255,255,.3); border-color: #fff; }
+#wx { display: flex; gap: 4px; }
+#hills { display: flex; gap: 4px; align-items: center; }
+#hills button { min-width: 30px; padding-left: 0; padding-right: 0; }
+#hval { min-width: 74px; text-align: center; }
+#log { position: fixed; top: 64px; right: 18px; width: 270px; max-height: 70vh; overflow: auto; padding: 14px 16px; border-radius: 14px;
+  background: rgba(20,16,12,.72); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(8px); font-size: 13px; color: #fff; }
+#log h3 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+#log .tot { display: flex; gap: 18px; margin-bottom: 12px; }
+#log .tot b { display: block; font-size: 22px; font-weight: 300; font-variant-numeric: tabular-nums; }
+#log .tot span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+#log table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#log td { padding: 4px 0; border-top: 1px solid rgba(255,255,255,.14); }
+#log td:last-child { text-align: right; }
+#log .muted { opacity: .65; }
+#log button { margin-top: 12px; font: inherit; font-size: 11px; color: #fff; background: none; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+#wo { position: fixed; top: 64px; right: 18px; width: 300px; max-height: 75vh; overflow: auto; padding: 14px 16px; border-radius: 14px;
+  background: rgba(20,16,12,.78); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(8px); font-size: 13px; }
+#wo h3 { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+#wo label { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; }
+#wo input[type=number] { width: 64px; font: inherit; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 3px 6px; }
+#wo table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+#wo td { padding: 6px 0; border-top: 1px solid rgba(255,255,255,.14); vertical-align: middle; }
+#wo td:last-child { text-align: right; white-space: nowrap; }
+#wo button, #wohud button { font: inherit; font-size: 11px; color: #fff; background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+#wo button:hover, #wohud button:hover { background: rgba(255,255,255,.15); }
+#wo .muted { opacity: .65; font-size: 11px; line-height: 1.4; margin-top: 8px; }
+#wohud { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 14px 10px;
+  border-radius: 14px; background: rgba(20,16,12,.55); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums; }
+#wohud .top, #wohud .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
+#wohud .top b { font-weight: 600; letter-spacing: .04em; }
+#wohud .nums { display: flex; gap: 22px; margin: 8px 0; }
+#wohud .nums b { display: block; font-size: 28px; font-weight: 300; }
+#wohud .nums span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+#wohud canvas { display: block; width: 100%; height: 56px; margin-bottom: 8px; }
+#wohud .foot span:first-child { opacity: .8; }
+@media (max-width: 1100px) { #wohud { bottom: auto; top: 110px; } }
+#coachwin { position: fixed; left: 18px; top: 70px; width: min(300px, 68vh); aspect-ratio: 4 / 5; border-radius: 4px; border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 6px 24px rgba(0,0,0,.35); pointer-events: none; overflow: hidden; }
+@media (max-width: 1100px) { #coachwin { left: auto; right: 18px; top: auto; bottom: calc(36px + min(280px, 40vw, 40vh) + 12px); width: min(210px, 46vw, 58vh); } }
+#map { position: fixed; right: 18px; bottom: 30px; width: min(280px, 40vw, 40vh); aspect-ratio: 1; border-radius: 12px; pointer-events: none; opacity: .8;
+  background: rgba(20,16,12,.55); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+.hr::after { content: '♥'; display: inline-block; color: #ff4d5a; font-size: .85em; margin-left: 6px; vertical-align: .05em; opacity: .45; }
+.hr.live::after { opacity: 1; animation: beat var(--beat, 1s) ease-out infinite; }        /* beats at your heart rate */
+@keyframes beat { 0% { transform: scale(1.3); } 30%, 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hr.live::after { animation: none; } }
+body.clean #hud, body.clean #ctl, body.clean #log, body.clean #credit, body.clean #wo, body.clean #wohud, body.clean #coachwin, body.clean #map { display: none; }
+body.clean { cursor: none; }
+#credit { position: fixed; right: 14px; bottom: 10px; font-size: 10px; letter-spacing: .04em; opacity: .7; text-shadow: 0 1px 6px rgba(0,0,0,.7); max-width: 46vw; text-align: right; }

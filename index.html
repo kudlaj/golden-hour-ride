@@ -1263,22 +1263,32 @@ function simParams(gradePct) {
 // about once a second, or sooner when the gradient has moved by more than 0.5 %
 // In a workout step with a power target (and ERG on), the trainer is asked to hold that power instead.
 // The Bkool does not hold a power when asked to (FE-C page 49 made it lighter, not heavier), but it does follow the
-// gradient. So hold the power through the gradient: with the rider and bike weight it was given, and no wind or rolling
-// resistance, power = mass × g × speed × slope. The trainer reports its speed every 2 s; a slow correction from the power
-// you actually make covers the trainer's own losses.
+// gradient. So hold the power through the gradient: power = K × slope (%) × the trainer's speed (m/s).
+// K is not mass × g / 100 (7 W for our 71.6 kg) as physics says: a ride logged with ?ergdebug showed the Bkool gives about a
+// third of that, K ≈ 2.55, the same at every power. With the physics value the ride asked for a third of the slope a new
+// target needed and left a slow correction to find the rest, so each step up took 20-30 s. Now K is measured as you ride,
+// from the power you make at a slope that has been steady for a few seconds, and kept in this browser for the next ride,
+// so a new target gets the right slope at once and the trainer is there within a second or two.
+const ERGK_KEY = 'golden-hour-ride-bkool-k';
+bike.ergK = (() => { try { const k = +localStorage.getItem(ERGK_KEY); if (k >= 0.5 && k <= 10) return k; } catch {} return 2.5; })();
 function ergGrade(target) {
-  const v = Math.max(3, bike.speed || 0), wPerPct = MASS * 9.81 * v / 100;         // watts for each 1 % of slope at this speed
   const now = performance.now(), dt = Math.min(2, (now - (bike.ergAt || now)) / 1000); bike.ergAt = now;
-  if (st.power > 20 && performance.now() - (bike.ergSince || 0) > 4000)            // not while the trainer is still reacting to a new target
-    bike.ergI = Math.max(-6, Math.min(6, (bike.ergI || 0) + (target - wo.avg) / wPerPct * 0.3 * dt));
-  return Math.max(-5, Math.min(20, target / wPerPct + (bike.ergI || 0)));
+  const v = bike.speed || 0, fresh = now - (bike.speedAt || 0) < 3000;
+  // learn K, only from a steady moment: the slope unchanged for 10 s, pedalling. The Bkool takes up to 10 s to climb to a
+  // higher resistance (it drops in 2), so measuring sooner caught the power still rising and pulled K down after each step up.
+  if (Math.abs(bike.sent - (bike.steadyVal ?? -99)) > 0.2) { bike.steadyVal = bike.sent; bike.steadyAt = now; }
+  if (fresh && v > 3 && bike.sent > 1 && st.power > 30 && now - bike.steadyAt > 10000) {
+    const est = wo.avg / (bike.sent * v);
+    if (est >= 0.5 && est <= 10) bike.ergK += (est - bike.ergK) * Math.min(1, dt / 20);
+    if (now - (bike.ergSaved || 0) > 10000) { bike.ergSaved = now; try { localStorage.setItem(ERGK_KEY, bike.ergK.toFixed(3)); } catch {} }
+  }
+  return Math.max(0, Math.min(20, target / (bike.ergK * Math.max(3, v))));
 }
 async function sendGrade() {
   const now = performance.now(), wait = now - bike.at, watts = workoutWatts(), road = workoutGrade() ?? grade;
   let mode = watts === null ? 'sim' : 'erg', val;
   if (mode === 'erg' && bike.kind === 'bkool') {                                     // a power target, held through the gradient
     mode = 'erg-slope';
-    if (watts !== bike.ergTarget) { bike.ergTarget = watts; bike.ergSince = now; }
     val = ergGrade(watts);
   } else val = mode === 'erg' ? watts : Math.max(-20, Math.min(20, road)) * (road > 0 ? HILLS : HILLS * 0.5);
   if (!bike.point || bike.busy || wait < 250) return;
@@ -1288,7 +1298,7 @@ async function sendGrade() {
   try {
     if (bike.kind === 'bkool') await point.writeValueWithoutResponse(bkoolGrade(val));
     else await point.writeValueWithResponse(mode === 'erg' ? Uint8Array.from([OP_POWER, val & 255, (val >> 8) & 255]) : simParams(val));
-    bike.sent = val; bike.mode = mode; bike.fails = 0;
+    bike.sent = val; bike.mode = mode; bike.fails = 0; bike.sentAt = performance.now();
   }
   catch (err) {
     // three misses in a row: give up on gradient and carry on with power only
@@ -1320,6 +1330,7 @@ async function ftmsStart(server) {
         const d = e.target.value; if (d.byteLength < 5) return;
         setCadence(d.getUint8(4));
         bike.speed = d.getUint16(2, true) / 100 / 3.6;      // bytes 2-3: the trainer's speed in 0.01 km/h, here in m/s
+        bike.speedAt = performance.now();
       });
     } catch (err) {}                                        // no cadence, but the trainer still works
   } catch (err) {}
@@ -1713,11 +1724,38 @@ const fracNow = () => { const s = stepNow(); return !s || s.from == null ? null 
 const targetNow = () => { const f = fracNow(); return f === null ? null : Math.round(f * wo.ftp); };
 function workoutWatts() { return wo.erg ? targetNow() : null; }                       // what the trainer should hold, if anything
 function workoutGrade() { const s = stepNow(); return s && s.grade != null ? s.grade : null; }
+// ?ergdebug: a readout of what the ride asks the trainer for, once a second, and a log of it to save as CSV,
+// to see where the power lags behind a new target (the ride, the Bluetooth link, or the trainer).
+if (new URLSearchParams(location.search).has('ergdebug')) {
+  const box = document.createElement('div'), log = [];
+  box.style.cssText = 'position:fixed;left:10px;top:10px;z-index:99;padding:8px 10px;background:rgba(0,0,0,.72);color:#fff;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre;border-radius:8px';
+  const save = document.createElement('button'); save.textContent = 'Save log'; save.style.cssText = 'margin-top:6px;font:inherit';
+  const text = document.createElement('div'); box.append(text, save); document.body.append(box);
+  const head = 'time_s,step,step_target_w,trainer_target_w,mode,sent,sent_age_ms,speed_kmh,speed_age_ms,power_w,avg3s_w,ergK,cadence';
+  save.onclick = e => {
+    e.stopPropagation();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([head + '\n' + log.join('\n')], { type: 'text/csv' }));
+    a.download = 'erg-log.csv'; a.click();
+  };
+  const t0 = performance.now(), f = (v, d = 0) => v == null || !isFinite(v) ? '' : (+v).toFixed(d);
+  setInterval(() => {
+    const now = performance.now(), r = wo.run;
+    const row = { t: f((now - t0) / 1000, 1), step: r ? r.i + 1 : '', tgt: targetNow(), ask: workoutWatts(), mode: bike.mode || '',
+      sent: f(bike.sent, 2), sentAge: bike.sentAt ? f(now - bike.sentAt) : '', kmh: f((bike.speed || 0) * 3.6, 1),
+      speedAge: bike.speedAt ? f(now - bike.speedAt) : '', pw: f(st.power), avg: f(wo.avg), ergK: f(bike.ergK, 2), cad: f(cadenceNow()) };
+    log.push(Object.values(row).map(v => v ?? '').join(',')); if (log.length > 7200) log.shift();
+    text.textContent = `step ${row.step || '-'}  target ${row.tgt ?? '-'} W  asked ${row.ask ?? '-'} W
+mode ${row.mode || '-'}  sent ${row.sent}${bike.kind === 'bkool' ? ' %' : ''}  ${row.sentAge} ms ago
+trainer ${row.kmh} km/h  (${row.speedAge} ms ago)
+power ${row.pw} W  3 s ${row.avg} W  cadence ${row.cad || '-'}
+Bkool K ${row.ergK}  ·  ${log.length} s logged`;
+  }, 1000);
+}
 const stepName = s => s.kind || (s.from == null ? 'Free ride' : 'Zone ' + (zoneOf((s.from + s.to) / 2) + 1));
 const stepWatts = s => s.from == null ? (s.grade != null ? s.grade + ' %' : 'free') : s.from === s.to ? Math.round(s.from * wo.ftp) + ' W' : Math.round(s.from * wo.ftp) + '→' + Math.round(s.to * wo.ftp) + ' W';
 
 function startWorkout(w) {
-  coachStop(); bike.ergI = 0;                             // start the power-through-slope correction afresh
+  coachStop();
   wo.run = { w, i: 0, st: 0, done: 0, said: new Set(), offFor: 0, onFor: 0, chkClock: 0, chkTurn: 0 }; wo.doneAt = 0;
   $('wo').hidden = true; $('wobtn').classList.add('on'); $('wohud').hidden = false;
   bike.at = 0; drawWorkout();
